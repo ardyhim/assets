@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assets</title>
+  <style>
+    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); padding: 2rem 1rem;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 2rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 1rem; color: var(--accent); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 180px; object-fit: cover; display: block; background: #0d1117; }
+    .card .meta { padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .card .filename { font-weight: 600; font-size: 0.9rem; word-break: break-all; }
+    .card .path { font-size: 0.78rem; color: var(--muted); word-break: break-all; }
+    .card a { color: var(--accent); text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>📦 Assets</h1>
+  <p class="subtitle">Public asset collection hosted via GitHub Pages.</p>
+
+  <h2>Challenges</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="challenges/lolipop.jpg" alt="lolipop">
+      <div class="meta">
+        <span class="filename">lolipop.jpg</span>
+        <span class="path"><a href="challenges/lolipop.jpg">challenges/lolipop.jpg</a></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Flutter Template</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="fluttertemplate/movies home users detail.jpg" alt="movies home users detail">
+      <div class="meta">
+        <span class="filename">movies home users detail.jpg</span>
+        <span class="path"><a href="fluttertemplate/movies%20home%20users%20detail.jpg">fluttertemplate/movies home users detail.jpg</a></span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="fluttertemplate/movies list search login.jpg" alt="movies list search login">
+      <div class="meta">
+        <span class="filename">movies list search login.jpg</span>
+        <span class="path"><a href="fluttertemplate/movies%20list%20search%20login.jpg">fluttertemplate/movies list search login.jpg</a></span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="fluttertemplate/recipes home list detail.jpg" alt="recipes home list detail">
+      <div class="meta">
+        <span class="filename">recipes home list detail.jpg</span>
+        <span class="path"><a href="fluttertemplate/recipes%20home%20list%20detail.jpg">fluttertemplate/recipes home list detail.jpg</a></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>The Movie DB</h2>
+  <div class="grid" id="tmdb-grid"></div>
+
+  <script>
+    const tmdb = [1,2,3,4,5,6,7,8,9,10];
+    const grid = document.getElementById('tmdb-grid');
+    tmdb.forEach(n => {
+      const path = `themoviedb/${n}.png`;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${path}" alt="${n}">
+        <div class="meta">
+          <span class="filename">${n}.png</span>
+          <span class="path"><a href="${path}">${path}</a></span>
+        </div>`;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
